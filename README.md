@@ -65,10 +65,10 @@ Os notebooks de simulação salvam o CSV a cada grade. Se a sessão do Colab cai
 ## Reprodutibilidade
 
 - **Semente base:** `SEED = 42`.
-- **Grades:** cada grade usa a semente `42 x 10⁶ + 10^4 x nível + (grade − 1)`. Essa semente é a mesma nas 3 repetições, então as grades são idênticas.
+- **Grades:** cada grade usa a semente `42 x 10**6 + 10**4 x nível + (grade - 1)`. Essa semente é a mesma nas 3 repetições, então as grades são idênticas.
 - **Métodos:** usam a semente da grade + 1, + 1001 e + 2001 nas repetições 1, 2 e 3.
 - **A\*:** é determinístico. Roda só na repetição 1, e o `juntar_repeticoes` copia o resultado para as repetições 2 e 3.
-- **A\* ordenado pelo SA:** para por tempo (`ORD_TIME_BUDGET`), então o número de avaliações, e com ele o resultado, depende da velocidade do computador.
+- **A\* ordenado pelo SA:** para por tempo (`ORD_TIME_BUDGET`), o resultado depende da velocidade do computador.
 
 ## Dependências
 
