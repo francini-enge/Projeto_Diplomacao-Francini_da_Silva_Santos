@@ -6,13 +6,13 @@ Código do Trabalho de Conclusão de Curso em Engenharia Elétrica (UFRGS, 2026)
 - **Orientador:** Prof. Dr. Tiago Oliveira Weber
 
 O trabalho compara o roteamento de fios em uma grade multicamada feito por:
-- **Meta-heurísticas:** Simulated Annealing (SA), Algoritmo Genético (GA) e Particle Swarm Optimization (PSO).
+- **Meta-heurísticas:** Simulated Annealing (SA), Genetic Algorithm (GA) e Particle Swarm Optimization (PSO).
 - **Heurística:** A*.
 - **Híbridos:** A* + SA e A* ordenado pelo SA.
 
 O roteamento é avaliado em duas versões do problema:
 - **Versão simplificada (V1):** 3 níveis × 50 grades, com obstáculos e pinos sorteados.
-- **Versão aplicada (V2):** 2 níveis × 50 grades, com os componentes do amplificador Miller e do folded cascode.
+- **Versão aplicada (V2):** 2 níveis × 50 grades, parcialmente baseados nos amplificadores Miller e folded cascode.
 
 Cada grade é roteada em 3 repetições, com pesos fixos e com pesos dinâmicos. Depois, um Random Forest prevê o desempenho a partir das características da grade.
 
@@ -40,8 +40,6 @@ Os notebooks foram feitos para o **Google Colab**:
 2. Em cada notebook, ajuste `PASTA_PROJETO` para o caminho dessa pasta dentro do Drive (padrão: `MyDrive/roteamento-circuitos`).
 3. O notebook monta o Drive e grava tudo em `resultados/`, criada na raiz do repositório.
 
-Fora do Colab (Jupyter local), a raiz do repositório é usada no lugar do Drive.
-
 ### Ordem de execução
 
 1. **Simulação (`1_simulacao`):** rode cada notebook com `REP = 1`, `2` e `3`.
@@ -64,30 +62,14 @@ Os notebooks de simulação salvam o CSV a cada grade. Se a sessão do Colab cai
 | `resultados/avaliacao/`, `violacoes/`, `analise_falhas_Astar/`, `random_forest/`, `hibridos/` | Saídas das análises |
 | `resultados/imagens/` | Figuras das grades |
 
-### Tempo de execução
-
-Tempo por repetição, medido no computador da autora:
-
-| Notebook | Versão simplificada | Versão aplicada |
-|---|---|---|
-| Simulação, pesos fixos | ~23 h (+ ~1 h do A*, só na repetição 1) | ~12 h (+ ~0,6 h do A*) |
-| Simulação, pesos dinâmicos | ~20 h | ~11 h |
-| A* + SA | ~4 h | ~2 h |
-| A* ordenado pelo SA | ~9 h | ~3,6 h |
-
 ## Reprodutibilidade
 
 - **Semente base:** `SEED = 42`.
-- **Grades:** cada grade usa a semente `42·10⁶ + 10⁴·nível + (grade − 1)`. Essa semente é a mesma nas 3 repetições, então as grades são idênticas.
+- **Grades:** cada grade usa a semente `42 x 10⁶ + 10^4 x nível + (grade − 1)`. Essa semente é a mesma nas 3 repetições, então as grades são idênticas.
 - **Métodos:** usam a semente da grade + 1, + 1001 e + 2001 nas repetições 1, 2 e 3.
 - **A\*:** é determinístico. Roda só na repetição 1, e o `juntar_repeticoes` copia o resultado para as repetições 2 e 3.
 - **A\* ordenado pelo SA:** para por tempo (`ORD_TIME_BUDGET`), então o número de avaliações, e com ele o resultado, depende da velocidade do computador.
-- **SA, GA, PSO, A\* e A\* + SA:** com essas sementes, reproduzem os resultados do TCC.
 
 ## Dependências
 
 Python 3 com as bibliotecas de `requirements.txt` (todas já vêm instaladas no Colab).
-
-O Random Forest do TCC foi treinado com o **scikit-learn 1.6.1**. Nas versões mais novas, a acurácia do classificador com `class_weight="balanced"` muda. Para reproduzir no Colab:
-1. Rode `!pip install scikit-learn==1.6.1`.
-2. Reinicie a sessão antes de executar o notebook.
