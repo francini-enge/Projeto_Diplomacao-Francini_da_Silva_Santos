@@ -1,0 +1,9 @@
+numpy
+pandas>=2.2
+matplotlib
+scipy
+scikit-learn==1.6.1   # versão usada no TCC (as mais novas mudam a acurácia do classificador)
+joblib
+ipython
+openpyxl      # opcional: planilhas .xlsx das análises
+graphviz      # opcional: exportação de uma árvore de cada floresta
